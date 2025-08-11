@@ -1,0 +1,135 @@
+{
+    "speakers": {
+        "S0": {}
+    },
+    "sections": [
+        {
+            "start": 0,
+            "end": 12.98,
+            "type": "speech",
+            "turns": [
+                {
+                    "start": 0.72,
+                    "end": 10.59,
+                    "speaker": "S0",
+                    "transcript": "Enam-v\u00e4hem siin on t\u00e4na ja homme kui saan olla kuulunud Gransu Madise m\u00fc\u00fcki, panna.",
+                    "words": [
+                        {
+                            "confidence": 0.22,
+                            "end": 1.2,
+                            "word_with_punctuation": "Enam-v\u00e4hem",
+                            "punctuation": "",
+                            "start": 0.72,
+                            "word": "enam-v\u00e4hem"
+                        },
+                        {
+                            "confidence": 0.71,
+                            "end": 1.47,
+                            "word_with_punctuation": "siin",
+                            "punctuation": "",
+                            "start": 1.23,
+                            "word": "siin"
+                        },
+                        {
+                            "confidence": 0.87,
+                            "end": 1.8,
+                            "word_with_punctuation": "on",
+                            "punctuation": "",
+                            "start": 1.47,
+                            "word": "on"
+                        },
+                        {
+                            "confidence": 1.0,
+                            "end": 2.52,
+                            "word_with_punctuation": "t\u00e4na",
+                            "punctuation": "",
+                            "start": 2.01,
+                            "word": "t\u00e4na"
+                        },
+                        {
+                            "confidence": 1.0,
+                            "end": 3.96,
+                            "word_with_punctuation": "ja",
+                            "punctuation": "",
+                            "start": 3.66,
+                            "word": "ja"
+                        },
+                        {
+                            "confidence": 1.0,
+                            "end": 4.8,
+                            "word_with_punctuation": "homme",
+                            "punctuation": "",
+                            "start": 3.99,
+                            "word": "homme"
+                        },
+                        {
+                            "confidence": 1.0,
+                            "end": 6.3,
+                            "word_with_punctuation": "kui",
+                            "punctuation": "",
+                            "start": 5.91,
+                            "word": "kui"
+                        },
+                        {
+                            "confidence": 1.0,
+                            "end": 6.93,
+                            "word_with_punctuation": "saan",
+                            "punctuation": "",
+                            "start": 6.45,
+                            "word": "saan"
+                        },
+                        {
+                            "confidence": 0.33,
+                            "end": 7.56,
+                            "word_with_punctuation": "olla",
+                            "punctuation": "",
+                            "start": 7.2,
+                            "word": "olla"
+                        },
+                        {
+                            "confidence": 0.51,
+                            "end": 8.67,
+                            "word_with_punctuation": "kuulunud",
+                            "punctuation": "",
+                            "start": 8.22,
+                            "word": "kuulunud"
+                        },
+                        {
+                            "confidence": 0.9,
+                            "end": 9.21,
+                            "word_with_punctuation": "Gransu",
+                            "punctuation": "",
+                            "start": 8.67,
+                            "word": "Gransu"
+                        },
+                        {
+                            "confidence": 0.38,
+                            "end": 9.72,
+                            "word_with_punctuation": "Madise",
+                            "punctuation": "",
+                            "start": 9.21,
+                            "word": "Madise"
+                        },
+                        {
+                            "confidence": 1.0,
+                            "end": 10.14,
+                            "word_with_punctuation": "m\u00fc\u00fcki,",
+                            "punctuation": ",",
+                            "start": 9.75,
+                            "word": "m\u00fc\u00fcki"
+                        },
+                        {
+                            "confidence": 1.0,
+                            "end": 10.59,
+                            "word_with_punctuation": "panna.",
+                            "punctuation": ".",
+                            "start": 10.14,
+                            "word": "panna"
+                        }
+                    ],
+                    "unnormalized_transcript": "Enam-v\u00e4hem siin on t\u00e4na ja homme kui saan olla kuulunud Gransu Madise m\u00fc\u00fcki, panna."
+                }
+            ]
+        }
+    ]
+}
