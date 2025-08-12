@@ -3,6 +3,7 @@ FROM python:3.12-slim
 ARG NXF_VER=24.04.3
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl git ffmpeg ca-certificates openjdk-17-jre-headless \
+    docker.io \
  && rm -rf /var/lib/apt/lists/*
 
 # Nextflow
