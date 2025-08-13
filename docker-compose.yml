@@ -5,18 +5,17 @@ services:
       - "8080:8080"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock   # talk to host Docker
-      - /mnt/c/Users/risto/projects/et-asr-pipeline:/repo:ro                 # mount the ASR repo (clone it next to this project)
-      - ./data/in:/data/in
-      - ./data/out:/data/out
-      - nf_cache:/nxfcache
-      - nf_work:/workdir
+      - /mnt/c/Users/risto/projects/et-asr-pipeline:/repo:ro  # mount pipeline as read-only
+      # Map host paths to container paths (simplified - same path inside and outside)
+      - /mnt/c/Users/risto/projects/et-asr-server/data/in:/mnt/c/Users/risto/projects/et-asr-server/data/in
+      - /mnt/c/Users/risto/projects/et-asr-server/data/out:/mnt/c/Users/risto/projects/et-asr-server/data/out
+      - /mnt/c/Users/risto/projects/et-asr-server/nxfcache:/mnt/c/Users/risto/projects/et-asr-server/nxfcache
+      - /mnt/c/Users/risto/projects/et-asr-server/workdir:/mnt/c/Users/risto/projects/et-asr-server/workdir
     environment:
-      - NXF_HOME=/nxfcache
-      - NXF_TEMP=/workdir/tmp
-      # OPTIONAL: set one or more directories the pipeline writes results to (comma-separated)
-      - RESULT_DIRS=/repo/results,/repo/out
-      # OPTIONAL: limit concurrent Nextflow jobs
+      - NXF_VER=22.10.0
+      - HOST_IN=/mnt/c/Users/risto/projects/et-asr-server/data/in
+      - HOST_OUT=/mnt/c/Users/risto/projects/et-asr-server/data/out
+      - HOST_CACHE=/mnt/c/Users/risto/projects/et-asr-server/nxfcache
+      - HOST_WORK=/mnt/c/Users/risto/projects/et-asr-server/workdir
+      - RESULT_DIRS={job_root}/results,{job_root}/out
       - MAX_CONCURRENCY=1
-volumes:
-  nf_cache:
-  nf_work:

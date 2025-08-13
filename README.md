@@ -7,6 +7,7 @@ Usage:
 - `docker pull alumae/est-asr-pipeline:0.1.4`
 - `git clone https://github.com/taltechnlp/est-asr-pipeline` (outside this repo)
 - in `docker-compose.yml` set est-asr-pipeline path: `- /mnt/c/Users/risto/projects/et-asr-pipeline:/repo:ro`
+- in wsl also set outside docker symlink to pipeline project: `sudo ln -sf /mnt/c/Users/risto/projects/et-asr-pipeline /repo`
 - `docker compose build`
 - `docker compose up`
 - Send file for transcription: `curl -F "file=@emt16k1.wav " http://localhost:8080/transcribe`
