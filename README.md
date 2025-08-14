@@ -14,4 +14,4 @@ Usage:
 - Check progress: `curl http://localhost:8080/jobs/<uuid>`
 - Check logs: `curl http://localhost:8080/jobs/<uuid>/log | tail -n 50`
 - See result file names: `curl http://localhost:8080/jobs/<uuid>/files`
-- Download file: `curl -L "http://localhost:8080/download?path=/data/out/<uuid>/results/<upload_filename>/<result_filename>" -o out.file`
+- Download file: `curl -L "http://localhost:8080/download?job_id=<job_id>>&file=result.json" -o out.file`

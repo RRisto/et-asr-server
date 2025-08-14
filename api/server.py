@@ -102,18 +102,33 @@ async def run_nextflow(job_id: str, infile: Path):
     # collect artifacts from this job's result dirs into the job's OUT dir
     artifacts: List[str] = []
     try:
-        for base in _resolve_result_dirs(job_root):
-            if base.is_dir():
-                for p in base.rglob("*"):
-                    if p.is_file():
-                        rel = p.relative_to(base)
-                        dest = job_out / base.name / rel
-                        dest.parent.mkdir(parents=True, exist_ok=True)
-                        try:
-                            shutil.copy2(p, dest)
-                            artifacts.append(str(dest))
-                        except Exception:
-                            pass
+        # explicit result dirs + auto-discover any ".../results" under this job
+        bases: List[Path] = [b for b in _resolve_result_dirs(job_root) if b.is_dir()]
+        for p in job_root.rglob("results"):
+            if p.is_dir() and p not in bases:
+                bases.append(p)
+
+        dest_base = job_out / "results"
+        #clear previous results to avoid stale files on retries
+        shutil.rmtree(dest_base, ignore_errors=True)
+        dest_base.mkdir(parents=True, exist_ok=True)
+
+        for base in bases:
+            for src in base.rglob("*"):
+                if not src.is_file():
+                    continue
+                rel = src.relative_to(base)  # path inside the "results" dir
+                parts = rel.parts
+                # Drop the first segment (e.g., file_id/) if present
+                rel = Path(*parts[1:]) if len(parts) >= 2 else Path(src.name)
+
+                dst = dest_base / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    shutil.copy2(src, dst)
+                    artifacts.append(str(dst))
+                except Exception:
+                    pass
     finally:
         JOBS[job_id]["artifacts"] = artifacts
 
@@ -161,9 +176,15 @@ def list_files(job_id: str):
 
 
 @app.get("/download")
-def download(path: str):
-    p = Path(path).resolve()
-    base = OUT_DIR.resolve()
+def download(job_id: str, file: str):
+    # The base directory for the job's results
+    base = (HOST_OUT / job_id / "results").resolve()
+
+    # The requested file inside results/
+    p = (base / file).resolve()
+
+    # Security check: must be inside the base results dir
     if not str(p).startswith(str(base)) or not p.is_file():
         return JSONResponse({"error": "invalid path"}, status_code=400)
+
     return FileResponse(str(p))
